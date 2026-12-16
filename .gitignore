@@ -1,0 +1,13 @@
+public/
+db.json
+node_modules/
+.deploy*/
+.DS_Store
+*.log
+.env*
+.idea/
+.vscode/
+source/_drafts/
+.npmrc
+*.pem
+*.key

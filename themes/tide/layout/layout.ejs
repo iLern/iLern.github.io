@@ -1,0 +1,44 @@
+<%
+const note = is_post() ? postInfo(page) : null;
+const label = note?.title || (page.path === 'about/index.html' ? '关于我' : page.title);
+const title = label ? label + ' · ' + config.title : 'iLern · Stone 的个人博客';
+const nav = [['/', '首页'], ['/archives/', '归档'], ['/tags/', '标签'], ['/about/', '关于']];
+const here = localUrl(page.path || '');
+%><!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title><%= title %></title>
+<meta name="description" content="<%= note?.summary || (note ? note.title : config.description) %>">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="<%= absUrl(here) %>">
+<meta property="og:title" content="<%= title %>">
+<meta property="og:image" content="<%= absUrl('/assets/art/surf.webp') %>">
+<link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="iLern" href="/atom.xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<% if (page.math) { %>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},options:{enableMenu:false,ignoreHtmlClass:'no-math',processHtmlClass:'prose'},svg:{fontCache:'local'}}</script>
+<script src="/assets/vendor/mathjax/tex-svg.js" defer></script>
+<% } %>
+</head>
+<body class="no-math">
+<a href="#content" class="skip">跳到正文</a>
+<header class="shell mast">
+  <a class="brand" href="/" aria-label="iLern 首页"><img src="/assets/cat.svg" alt="" width="39" height="39">iLern<span>.</span></a>
+  <nav aria-label="主导航"><% for(const [url, name] of nav){ %><a href="<%= url %>" <%- (url==='/' ? here==='/' : here.startsWith(url))?'aria-current="page"':'' %>><%= name %></a><% } %></nav>
+  <div class="controls">
+    <button class="search" data-search aria-label="搜索文章" aria-haspopup="dialog"><%- partial('_partial/icon',{name:'search'}) %><span>搜索</span><kbd>⌘ K</kbd></button>
+    <button class="round" id="mode" aria-label="切换明暗主题" title="切换明暗主题"><%- partial('_partial/icon',{name:'moon'}) %><%- partial('_partial/icon',{name:'sun'}) %></button>
+  </div>
+</header>
+<main class="shell" id="content"><%- body %></main>
+<footer class="shell"><span>© 2016–<%= new Date().getFullYear() %> Stone Tai</span>
+<div><a href="<%= theme.github %>">GitHub <%- partial('_partial/icon',{name:'external'}) %></a><a href="/atom.xml">RSS <%- partial('_partial/icon',{name:'rss'}) %></a><a href="#content" aria-label="回到顶部">↑</a></div></footer>
+<dialog id="find" aria-label="搜索文章">
+<form method="dialog"><%- partial('_partial/icon',{name:'search'}) %><input type="search" placeholder="搜标题、标签或正文…" aria-label="关键词" autocomplete="off" autocapitalize="off"><button aria-label="关闭搜索">Esc</button></form>
+<p role="status"></p><div class="results"></div>
+</dialog>
+</body></html>

@@ -1,0 +1,33 @@
+title: iLern
+author: Stone Tai
+description: Stone 的个人博客。搜索广告、效率工具、吉他，还有从高中写起的算法题解。
+language: zh-CN
+timezone: Asia/Shanghai
+url: https://ilern.github.io
+root: /
+permalink: :year/:month/:day/:title/
+pretty_urls:
+  trailing_index: false
+theme: tide
+default_layout: post
+future: false
+render_drafts: false
+syntax_highlighter: highlight.js
+highlight:
+  enable: true
+  line_number: false
+  wrap: false
+  hljs: true
+  auto_detect: false
+  tab_replace: ''
+markdown:
+  disableNunjucks: true
+  render:
+    html: true
+    breaks: false
+    linkify: false
+    typographer: false
+  anchors:
+    level: 1
+    permalink: false
+    case: 0

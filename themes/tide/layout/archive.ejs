@@ -1,0 +1,15 @@
+<section class="narrow">
+  <div class="heading head"><h1><%= page.kind === 'tag' ? '# ' : '' %><%= page.title %></h1><span><%= page.rows.length %> 篇</span></div>
+  <% if(page.topics){ %><nav class="filters" aria-label="文章主题">
+    <a href="/archives/" class="<%= page.kind ? '' : 'on' %>">全部</a>
+    <% for(const topic of page.topics){ %><a href="<%= groupUrl(topic.name) %>" class="<%= page.title===topic.name?'on':'' %>"><%= topic.name %></a><% } %></nav>
+  <% }else{ %><a class="more" href="<%= page.kind==='tag'?'/tags/':'/archives/' %>">← <%= page.kind==='tag'?'所有标签':'全部文章' %></a><% } %>
+  <% const years = [...new Set(page.rows.map(p=>p.date.slice(0,4)))]; if(years.length > 1){ %>
+  <nav class="years" aria-label="跳转到年份"><% for(const y of years){ %><a href="#y<%= y %>"><%= y %></a><% } %></nav>
+  <% } for(const y of years){ %>
+    <div class="year" id="y<%= y %>"><h2><%= y %></h2>
+    <div><% for(const post of page.rows.filter(p=>p.date.startsWith(y))){ %>
+      <a class="row" href="<%= post.url %>"><time datetime="<%= post.date %>"><%= post.date.slice(5).replace('-','.') %></time><span><%= post.title %></span></a>
+    <% } %></div></div>
+  <% } %>
+</section>

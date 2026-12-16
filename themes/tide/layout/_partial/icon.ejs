@@ -1,0 +1,11 @@
+<% const paths = {
+  search:'M17 10.5a6.8 6.8 0 1 1-13.6 0 6.8 6.8 0 1 1 13.6 0M15.5 15.5 21 21',
+  moon:'M21 13A9.4 9.4 0 0 1 11 3 9.2 9.2 0 1 0 21 13Z',
+  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+  external:'M5 19 19 5M6 5h13v13',
+  arrow:'M3 12h17m-7-7 7 7-7 7',
+  rss:'M4 4a16 16 0 0 1 16 16M4 10a10 10 0 0 1 10 10M6 18a1 1 0 1 1-2 0 1 1 0 1 1 2 0',
+  shuffle:'M3 5h2c6 0 7 14 13 14h3l-3-3m0 6 3-3M3 19h2q2 0 4-3M15 7l2-2h4l-3-3m0 6 3-3',
+  play:'M7 4v16l13-8z',
+  note:'M9 17V5l12-2v12M9 17a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0M21 15a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0'
+} %><svg aria-hidden="true" class="icon <%= name %>" viewBox="0 0 24 24" fill="<%= name==='play'?'currentColor':'none' %>" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="<%= paths[name] %>"/></svg>

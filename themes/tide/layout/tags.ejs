@@ -1,0 +1,6 @@
+<section class="narrow">
+<div class="heading head"><h1>标签</h1><span><%= page.labels.length %> 个</span></div>
+<div class="topics alltags"><% for(const t of page.labels){ %>
+<a href="<%= tagUrl(t.name) %>"><%= t.name %> <small><%= t.rows.length %></small></a>
+<% } %></div>
+</section>

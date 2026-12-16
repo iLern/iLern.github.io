@@ -1,0 +1,20 @@
+<% const p = postInfo(page); %>
+<div class="reading">
+<article>
+  <header>
+    <div class="meta"><a href="/archives/">归档</a> / <a href="<%= groupUrl(p.section) %>"><%= p.section %></a></div>
+    <h1><%= p.title %></h1>
+    <div class="meta"><time><%= p.date %></time><% for(const tag of p.tags){ %><a href="<%= tagUrl(tag) %>"># <%= tag %></a><% } %></div>
+  </header>
+  <% if(p.url==='/2021/01/19/七和弦/'){ %>
+    <div class="listen"><strong>听听区别</strong><% for (const c of ['Cmaj7','C7','Cm7']){ %><button data-chord="<%= c %>"><%- partial('_partial/icon',{name:'play'}) %><%= c %></button><% } %></div>
+  <% } %>
+  <div class="prose"><%- articleHtml(page.content).replace(/^<h[1-3][^>]*>([^<]+)<\/h[1-3]>/, (m, t) => t.trim() === p.title ? '' : m) %></div>
+  <% if(p.legacy){ %><p class="legacy">旧站存档 · 本文从 <a href="https://github.com/iLern/OI-Blog/blob/aa33d4958db575acf59b4eca52b4023624ff354b<%= p.url %>index.html">原网页</a> 还原，保留了当时的写法。</p><% } %>
+  <div class="neighbors">
+    <% if(page.prev){ %><a href="<%= localUrl(page.prev.path) %>"><small>← 较新一篇</small><%= postInfo(page.prev).title %></a><% } %>
+    <% if(page.next){ %><a href="<%= localUrl(page.next.path) %>"><small>较早一篇 →</small><%= postInfo(page.next).title %></a><% } %>
+  </div>
+</article>
+<aside class="toc" hidden><strong>本文目录</strong><nav aria-label="本文目录"></nav></aside>
+</div>

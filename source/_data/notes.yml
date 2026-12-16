@@ -1,0 +1,16 @@
+Nginx配置ModSecurity:
+  title: 为 Nginx 配置 ModSecurity
+  summary: 从编译模块到加载规则，记一次给 Nginx 加上 Web 应用防火墙的过程。
+  section: 技术
+使用touch-id验证sudo:
+  title: 用 Touch ID 验证 sudo
+  summary: 在 Mac 的终端里，能按一下指纹的事，就不用再敲一遍密码了。
+  section: 工具
+我的Zotero配置:
+  title: 我的 Zotero 配置
+  summary: 从浏览器里收下一篇论文，到在 Word 里写好参考文献，串起我的阅读工作流。
+  section: 工具
+archive/2022/2022-01-22-Advice-for-Applying-Machine-Learning:
+  summary: 如何判断一个模型出了什么问题？从评估方法、学习曲线到偏差与方差。
+archive/2022/2022-01-21-MachineLearning-Ex4-BP-ALgorithm:
+  summary: 把一张手写数字图片变成 400 个输入，用反向传播训练神经网络。

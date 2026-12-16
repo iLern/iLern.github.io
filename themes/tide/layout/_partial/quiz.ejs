@@ -1,0 +1,56 @@
+<dialog id="ear" aria-labelledby="ear-title">
+  <header class="ear-head">
+    <span class="ear-label"><%- partial('_partial/icon',{name:'note'}) %><strong id="ear-title">听音猜和弦</strong></span>
+    <span class="track"></span>
+    <button class="dismiss" aria-label="关闭猜和弦" title="关闭"><%- partial('_partial/icon',{name:'close'}) %></button>
+  </header>
+  <section class="ear-question">
+    <div class="record-art" aria-hidden="true">
+      <svg viewBox="0 0 224 208" fill="none">
+        <circle cx="110" cy="104" r="89" fill="#162641"/>
+        <g stroke="#6183aa" stroke-width=".85" opacity=".6">
+          <% for(const r of [84,81,77,74,71,68,65,60,57,54,51,48,45,42]){ %><circle cx="110" cy="104" r="<%= r %>"/><% } %>
+        </g>
+        <path d="M33 60a89 89 0 0 1 33-33l88 154a89 89 0 0 1-33 11Z" fill="#aac5fc" opacity=".11"/>
+        <path d="M40 54a86 86 0 0 1 13-14l126 119a87 87 0 0 1-16 16Z" fill="#fff" opacity=".08"/>
+        <circle cx="110" cy="104" r="38" fill="#ffac45"/>
+        <circle cx="110" cy="104" r="33.5" stroke="#fff1bd" stroke-width="1.2"/>
+        <g class="record-spin">
+          <path d="M110 74a30 30 0 0 1 26 15M84 119a30 30 0 0 0 26 15" stroke="#b85721" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="110" cy="76" r="2" fill="#fff4ce"/>
+        </g>
+        <image href="/assets/cat.svg" x="87" y="81" width="46" height="46"/>
+        <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+          <path d="M186 36l12-13m0 25 15-6m-190 117-13 6m22 5-8 12"/>
+          <path d="M16 35L20 15l15 1-1 6-14-1"/>
+        </g>
+        <ellipse cx="11" cy="35" rx="7" ry="5" transform="rotate(-20 11 35)" fill="currentColor"/>
+        <path d="M193 163q3 17 15 18-13 2-15 19-3-17-15-19 13-2 15-18Z" fill="#ff942e"/>
+        <circle cx="212" cy="160" r="3.5" fill="#ff942e"/>
+      </svg>
+    </div>
+    <div class="quiz-copy">
+      <h2 tabindex="-1">猜猜，是什么和弦？</h2>
+      <div class="signal" aria-hidden="true"><% for (const h of [4,9,17,28,45,22,30,15,8,13,24,36,27,16,31,38,17,14,8,12,22,26,11,18,25,12,6,14,18,23,13,10,15,9,6,9,5,6,3]) { %><i style="height:<%= h %>px"></i><% } %></div>
+      <button class="hint"><%- partial('_partial/icon',{name:'bulb'}) %>给我三个选项</button>
+      <div class="options" hidden aria-label="选择你听到的和弦" role="group"></div>
+    </div>
+  </section>
+  <section class="ear-answer" hidden>
+    <div class="chord-chart"></div>
+    <div class="chord-details">
+      <div class="comparison"><p class="verdict" aria-live="polite"></p><button class="compare" hidden></button></div>
+      <h2 tabindex="-1"><b></b><span></span></h2>
+      <div class="tones" role="group" aria-label="点击组成音单独试听"></div>
+      <p class="colour"></p>
+    </div>
+    <div class="key"><span>× 不弹　○ 空弦　1–4 左手指法</span><span>点音名试听单音</span></div>
+  </section>
+  <p class="audio-error" role="alert" hidden>暂时无法播放，请检查浏览器的声音权限后点「再听一次」。</p>
+  <div class="ear-actions">
+    <button class="replay"><%- partial('_partial/icon',{name:'replay'}) %>再听一次</button>
+    <button class="arp"><%- partial('_partial/icon',{name:'arp'}) %>分解弹奏</button>
+    <button class="solve accent">揭晓答案<%- partial('_partial/icon',{name:'arrow'}) %></button>
+    <button class="next accent" hidden>下一个<%- partial('_partial/icon',{name:'arrow'}) %></button>
+  </div>
+</dialog>

@@ -77,7 +77,7 @@
     if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) dialog.close();
   };
   document.addEventListener('keydown',e => {
-    if(e.isComposing) return;
+    if(e.isComposing || document.querySelector("#ear[open]")) return;
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase()==='k') { e.preventDefault(); openSearch(); }
     if(e.key==='Escape') $('.prose img.large')?.classList.remove('large');
     if (!dialog.open) return;
@@ -125,41 +125,6 @@
       try { await navigator.clipboard.writeText(code.textContent); button.textContent='已复制'; }
       catch { const sel=getSelection();sel.selectAllChildren(code);button.textContent='请手动复制'; }
       setTimeout(() => {button.textContent='复制';},1800);
-    };
-  });
-  // Frequencies follow open-position guitar voicings. Nothing plays until a click.
-  let audio, bus;
-  const voicings = { Cmaj7:[48,52,55,59,64], C7:[48,52,58,60,64], Cm7:[48,55,58,63,67] };
-  all('[data-chord]').forEach(button => {
-    button.onclick = async () => {
-      try {
-        audio ||= new AudioContext();
-        await audio.resume();
-        const t = audio.currentTime;
-        if(bus) bus.gain.setTargetAtTime(0,t,.026);
-        bus = audio.createGain();
-        bus.gain.value=.32;
-        bus.connect(audio.destination);
-        const output = bus;
-        const notes = voicings[button.dataset.chord||'Cmaj7'];
-        notes.forEach((note,i)=>{
-          const start = t+i*.062;
-          const f = 440*Math.pow(2,(note-69)/12);
-          [1,.44,.17,.062,.045,.03].forEach((level,j)=>{
-            const osc = audio.createOscillator(), gain = audio.createGain();
-            osc.frequency.value = f*(j+1)*(1+.00009*j*j);
-            gain.gain.setValueAtTime(0,start);
-            gain.gain.linearRampToValueAtTime(level*.24,start+.006);
-            gain.gain.exponentialRampToValueAtTime(.00001,start+3.8/(1+j*.45));
-            osc.connect(gain).connect(output);
-            osc.start(start);osc.stop(start+4);
-          });
-        });
-        all('.playing').forEach(b=>b.classList.remove('playing'));
-        button.classList.add('playing');
-        setTimeout(()=>{if(output===bus)button.classList.remove('playing');},2450);
-        setTimeout(()=>output.disconnect(),4600);
-      } catch {button.textContent='浏览器暂不支持音频';}
     };
   });
 })();

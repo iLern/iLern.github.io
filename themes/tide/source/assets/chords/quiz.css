@@ -1,0 +1,127 @@
+#ear {
+  width:min(602px,92vw);
+  max-height:90vh;
+  max-height:90dvh;
+  margin:auto;
+  padding:0 30px;
+  border:0;
+  border-radius:23px;
+  box-shadow:0 22px 90px #05193940;
+  --accent:#e98521;
+}
+#ear::backdrop{background:#0f1d3690;backdrop-filter:blur(6px)}
+#ear [hidden]{display:none}
+#ear p{margin:0}
+#ear button{min-height:42px}
+#ear button:focus-visible{outline-offset:2px}
+#ear h2:focus{outline:none}
+.ear-head,.ear-label,.ear-actions,.ear-actions button,.hint,.options,.signal,.key,.tones,.chord-details h2{display:flex;align-items:center}
+.ear-head{padding:17px 0 15px;border-bottom:1px solid var(--hair);gap:14px}
+.ear-label{gap:9px;letter-spacing:.01em}
+.ear-label svg{color:var(--blue);transform:rotate(-9deg)}
+.track{font:13px var(--mono);white-space:nowrap;color:var(--muted)}
+.dismiss{display:grid;place-items:center;margin-left:auto;margin-right:-9px;width:42px;font-size:19px;border-radius:50%}
+.dismiss:hover,.hint:hover{background:var(--mist)}
+.ear-question,.ear-answer{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:center;gap:0 5%}
+.ear-question{min-height:288px;padding:28px 0}
+.record-art{color:var(--blue);width:100%}
+.record-art svg,.chord-chart svg{display:block;width:100%}
+.record-spin{transform-origin:110px 104px}
+.sounding .record-spin{animation:spin 3.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.quiz-copy h2{font-size:clamp(21px,4vw,26px);line-height:1.4;letter-spacing:-.045em}
+.signal{height:54px;gap:3.3px;margin:19px 0;color:var(--blue)}
+.signal i{display:block;flex:1;max-width:4px;background:currentColor;border-radius:4px;transition:background .1s}
+.signal i.lit{background:var(--accent)}
+.hint{gap:7px;padding:0 12px;margin-left:-12px;font-size:14px;color:var(--blue);border-radius:12px}
+.options{gap:7px}
+.options button{border-radius:10px;border:1px solid var(--hair);font-weight:650;font-size:15px;white-space:nowrap;flex:1;min-width:0}
+.options button:hover,.tones button:hover{color:var(--blue);background:var(--pale);border-color:var(--blue)}
+.ear-actions{gap:9px;border-top:1px solid var(--hair);padding:20px 0 24px}
+.ear-actions button{justify-content:center;gap:8px;border-radius:26px;padding:10px 16px;font-weight:560;font-size:15px;white-space:nowrap}
+.ear-actions button:not(.accent){color:var(--soft);background:var(--mist)}
+.ear-actions button:not(.accent):is(:hover,.lit){color:var(--blue);background:var(--pale)}
+.ear-actions .accent{margin-left:auto;min-width:148px;background:var(--blue);color:var(--paper)}
+.ear-actions .accent:hover{filter:brightness(1.15)}
+.ear-answer{padding:27px 0 17px}
+.chord-chart{width:98%}
+.chord-chart text{fill:currentColor;text-anchor:middle;font-weight:620;font-size:14px}
+.chord-chart .grid{stroke:var(--soft)}
+.chord-chart .barre{stroke:var(--blue);stroke-width:19;stroke-linecap:round;opacity:.6}
+.chord-chart .position{font-family:var(--mono);font-size:13px;fill:var(--muted)}
+.chord-chart .dot{fill:var(--blue)}
+.chord-chart .number{fill:var(--paper);font:600 13px var(--mono)}
+.chord-chart .open,.chord-chart .mute{stroke:var(--soft);stroke-width:2;fill:none;stroke-linecap:round}
+.chord-chart .pitch{font-size:15px}
+.chord-chart .root .pitch{fill:var(--blue);font-weight:800}
+.chord-chart .lit-string{stroke:transparent;stroke-width:3}
+.chord-chart .lit .lit-string,.chord-chart .lit .open{stroke:var(--accent)}
+.chord-chart .lit .dot,.chord-chart .lit .pitch{fill:var(--accent)}
+.chord-chart .lit .number{fill:#171d2c}
+.chord-details h2{gap:4px 13px;flex-wrap:wrap;margin:4px 0 17px}
+.chord-details b{color:var(--blue);font:italic bold 42px/1.2 var(--serif);letter-spacing:-.04em}
+.chord-details h2 span{font-size:15px;color:var(--soft);font-weight:530}
+#ear .verdict{font-size:13px;font-weight:570;color:var(--blue)}
+.tones{gap:7px}
+.tones button{display:grid;align-content:center;gap:6px;padding:8px 0;border-radius:11px;border:1px solid var(--hair);flex:1;background:var(--mist);max-width:59px}
+.tones button strong{font-size:17px;line-height:1.2}
+.tones button small{font:12px/1.1 var(--mono);color:var(--muted)}
+.tones button.lit{box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent)}
+#ear .colour{margin-top:14px;line-height:1.7;font-size:14px;color:var(--soft)}
+.key{grid-column:1/-1;justify-content:space-between;font-size:12px;color:var(--muted);gap:8px;margin:17px 0 2px;flex-wrap:wrap}
+.key span:first-child{width:42%;text-align:center}
+#ear .audio-error,.listen .audio-error{font-size:14px;padding:8px 0;color:var(--soft)}
+@media(max-width:615px){
+  #ear{padding:0 19px;border-radius:19px}
+  .ear-head{padding:9px 0}
+  .ear-label{font-size:15px}
+  .ear-question,.ear-answer{grid-template-columns:1fr;justify-items:center;text-align:center;padding:18px 0;gap:14px}
+  .record-art{width:min(47vw,178px)}
+  .quiz-copy{width:min(100%,294px)}
+  .quiz-copy h2{font-size:23px}
+  .signal{margin:12px auto;width:86%;height:42px}
+  .signal i{transform:scaleY(.8)}
+  .hint{margin:auto}
+  .chord-chart{width:min(53vw,188px)}
+  .chord-details{width:100%}
+  .chord-details h2,.tones,.key{justify-content:center}
+  .chord-details h2{margin:2px 0 12px}
+  .chord-details b{font-size:35px}
+  .key{width:100%;margin:0;gap:3px 12px;font-size:11px}
+  .key span:first-child{width:auto}
+  .tones button{padding:7px 0}
+  #ear .colour{margin:11px auto 0;max-width:350px}
+  .ear-actions{gap:6px;padding:13px 0 16px}
+  .ear-actions button{padding:9px 6px;flex:1;gap:4px;font-size:13px}
+  .ear-actions .accent{min-width:0;flex:1.15}
+  .ear-actions svg{font-size:12px}
+}
+@media(max-width:370px){
+  .ear-actions button svg{display:none}
+  #ear{padding:0 14px}
+  .key{display:grid}
+  .ear-head{gap:9px}
+}
+@media(max-height:690px) and (max-width:615px) {
+  .ear-answer,.ear-question{padding:10px 0;gap:7px}
+  .chord-chart{width:145px}
+  .record-art{width:140px}
+}
+.comparison{display:flex;align-items:center;gap:12px;justify-content:space-between}
+#ear .compare{color:var(--blue);font-size:13px;font-weight:550;min-height:36px;padding:0 9px;background:var(--pale);border-radius:12px}
+#ear .compare:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:615px){
+  .comparison{justify-content:center}
+  #ear .compare{min-height:38px}
+}
+@media(max-height:630px) and (max-width:615px) {
+  #ear{max-height:96dvh}
+  .ear-head{padding:3px 0}
+  .chord-chart{width:134px}
+  .ear-actions{padding:7px 0 9px}
+  .chord-details h2{margin:0 0 7px}
+  .chord-details b{font-size:30px}
+  #ear .colour{font-size:13px;line-height:1.5;margin-top:7px}
+  .tones button{gap:3px;padding:4px 0}
+  .key{font-size:10px;display:flex;gap:2px 9px}
+}

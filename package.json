@@ -10,7 +10,7 @@
     "build": "hexo generate",
     "dev": "hexo server",
     "clean": "hexo clean",
-    "check": "node checks/site.cjs",
+    "check": "node checks/site.cjs && node checks/chords.mjs",
     "new": "hexo new"
   },
   "hexo": {

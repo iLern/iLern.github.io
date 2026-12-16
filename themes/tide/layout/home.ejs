@@ -3,12 +3,13 @@
     <h1>你好，我是 <em>Stone<svg aria-hidden="true" viewBox="0 0 194 18"><path d="M4 14Q74 -3 189 9Q91 7 38 15" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></em></h1>
     <p>在北京做搜索广告算法。<br>平时弹吉他，偶尔给自己写点小工具。</p>
     <div class="hello">
-      <button class="chord" data-chord title="用浏览器合成一段 Cmaj7"><%- partial('_partial/icon',{name:'play'}) %>听个七和弦<span class="wave" aria-hidden="true"><% for(const h of [5,11,17,8,14,6]){ %><i style="height:<%= h %>px"></i><% } %></span></button>
+      <button class="chord" id="play-chord" aria-haspopup="dialog" aria-controls="ear" title="随机听一个和弦，猜猜是什么"><%- partial('_partial/icon',{name:'play'}) %>来一个和弦<span class="wave" aria-hidden="true"><% for(const h of [5,11,17,8,14,6]){ %><i style="height:<%= h %>px"></i><% } %></span></button>
       <a href="/about/">关于我 <%- partial('_partial/icon',{name:'arrow'}) %></a>
     </div>
   </div>
   <img fetchpriority="high" class="art" src="/assets/art/surf.webp" width="1536" height="1024" alt="戴耳机的黑猫抱着一把吉他，踩着冲浪板越过蓝色浪花">
 </section>
+<%- partial('_partial/quiz') %>
 <div class="columns">
   <section>
     <div class="heading"><h2>最近文章</h2><a href="/archives/">全部 <%= page.entries.length %> 篇 <%- partial('_partial/icon',{name:'arrow'}) %></a></div>

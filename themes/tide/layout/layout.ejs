@@ -18,7 +18,11 @@ const here = localUrl(page.path || '');
 <link rel="alternate" type="application/atom+xml" title="iLern" href="/atom.xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
 <link rel="stylesheet" href="/assets/site.css">
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=2" defer></script>
+<% if (here === '/' || note?.url === '/2021/01/19/七和弦/') { %>
+<link rel="stylesheet" href="/assets/chords/quiz.css">
+<script type="module" src="/assets/chords/quiz.js"></script>
+<% } %>
 <% if (page.math) { %>
 <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},options:{enableMenu:false,ignoreHtmlClass:'no-math',processHtmlClass:'prose'},svg:{fontCache:'local'}}</script>
 <script src="/assets/vendor/mathjax/tex-svg.js" defer></script>
